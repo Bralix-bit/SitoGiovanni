@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taormina Splendida - Esplora la Perla dello Ionio</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Swiper CSS per i Caroselli -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    
+    <style>
+        :root {
+            --primary: #1a2a3a;
+            --accent: #21d6af; /* Oro Taormina */
+            --bg-light: #f9f9f9;
+            --text: #333;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            background-color: #fff;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Navigazione */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(26, 42, 58, 0.95);
+            padding: 15px 20px;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        nav .logo {
+            color: var(--accent);
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 15px;
+            overflow-x: auto;
+            max-width: 80%;
+            padding-bottom: 5px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* Stile Sezioni Generico */
+        section {
+            padding: 100px 20px 60px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        section:nth-child(even) {
+            background-color: var(--bg-light);
+        }
+
+        .container {
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                grid-template-columns: 1fr 1fr;
+            }
+            /* Alterna la posizione del carosello e del testo */
+            section:nth-child(even) .container {
+                direction: rtl;
+            }
+            section:nth-child(even) .container .text-content,
+            section:nth-child(even) .container .swiper-container-wrapper {
+                direction: ltr;
+            }
+        }
+
+        .text-content h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .text-content h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent);
+            margin-top: 10px;
+        }
+
+        .text-content p {
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        /* Stile Carosello (Swiper) */
+        .swiper-container-wrapper {
+            width: 100%;
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .swiper {
+            width: 100%;
+            height: 400px;
+        }
+
+        .swiper-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Personalizzazione frecce e paginazione */
+        .swiper-button-next, .swiper-button-prev {
+            color: #fff !important;
+            filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.5));
+        }
+
+        .swiper-pagination-bullet-active {
+            background: var(--accent) !important;
+        }
+
+        /* SEZIONE 1: Benvenuto/Hero (Senza carosello invertito, occupa tutto lo spazio) */
+        #intro {
+            background: linear-gradient(rgba(26, 42, 58, 0.8), rgba(26, 42, 58, 0.8)), url('https://picsum.photos/id/1015/1920/1080') center/cover no-repeat;
+            color: #fff;
+            text-align: center;
+        }
+
+        #intro .container {
+            grid-template-columns: 1fr;
+            max-width: 800px;
+        }
+
+        #intro h1 {
+            font-size: 3.5rem;
+            color: var(--accent);
+        }
+
+        #intro p {
+            color: #ddd;
+            font-size: 1.2rem;
+        }
+
+        #intro .swiper {
+            height: 300px;
+            max-width: 600px;
+            margin-top: 30px;
+            border-radius: 8px;
+        }
+
+        footer {
+            background: var(--primary);
+            color: #fff;
+            text-align: center;
+            padding: 30px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigazione rapida -->
+    <nav>
+        <div class="logo">Taormina</div>
+    </nav>
+
+    <!-- SEZIONE 1: INTRODUZIONE -->
+    <section id="intro">
+        <div class="container">
+            <div class="text-content">
+                <h1>Benvenuti a Taormina</h1>
+                <p>Scopri i 12 luoghi più iconici e affascinanti della perla siciliana attraverso questo viaggio fotografico interattivo.</p>
+            </div>
+            <div class="swiper-container-wrapper">
+                <div class="swiper mySwiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide"><img src="pexels-bruggi-4563289.jpg" alt="Taormina Panorama 1"></div>
+                        <div class="swiper-slide"><img src="pexels-leotrim-canaj-1478105373-26971420.jpg" alt="Taormina Panorama 2"></div>
+                        <div class="swiper-slide"><img src="pexels-bgbennett-36395785.jpg" alt="Taormina Panorama 3"></div>
+                    </div>
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEZIONE 2: PORTA CATANIA -->
+    <section id="porta-catania">
+        <div class="container">
+            <div class="text-content">
+                <h2>1. Porta Catania</h2>
+                <p>Porta Catania è una delle due antiche porte principali della città di Taormina.
+Fu costruita nel XV secolo durante il periodo aragonese come parte delle mura difensive.
+La porta rappresentava l’ingresso sud della città per chi arrivava da Catania.
+Ancora oggi conserva l’aspetto medievale originale con pietra locale e stemmi storici.
+Attraversarla significa entrare nel cuore antico di Taormina e nella sua storia millenaria.</p>
+            </div>
+            <div class="swiper-container-wrapper">
+                <div class="swiper mySwiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide"><img src="Porta-Catania.jpg" alt="Porta Catania 1"></div>
+                    </div>
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEZIONE 3: COMUNE DI TAORMINA -->
+    <section id="comune">
+        <div class="container">
+            <div class="text-content">
+                <h2>2. Comune di Taormina</h2>
+                <p>Taormina è una città dalle origini greche fondata intorno al IV secolo a.C.
+Nel corso dei secoli fu dominata da Greci, Romani, Arabi e Normanni.
+Grazie alla sua posizione panoramica diventò un importante centro culturale e commerciale.
+Nell’Ottocento fu scoperta dai viaggiatori europei del Grand Tour.
+Oggi il Comune di Taormina è una delle mete turistiche più famose della Sicilia.</p>
+            </div>
+            <div class="swiper-container-wrapper">
+                <div class="swiper mySwiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide"><img src="comune.png" alt="Comune 1"></div>
+                    </div>
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEZIONE 4: FONTANA DI PIAZZA DUOMO -->
+    <section id="fontana-duomo">
+        <div class="container">
+            <div class="text-content">
+                <h2>3. Fontana di Piazza Duomo</h2>
+                <p>La Fontana di Piazza Duomo venne realizzata nel 1635 in stile barocco.
+Al centro si trova il simbolo di Taormina: una centaura coronata.
+La figura unisce elementi femminili e il corpo di un cavallo, legati alla mitologia antica.
+Per secoli la fontana è stata un punto importante della vita cittadina.
+Ancora oggi rappresenta uno dei monumenti più fotografati del centro storico.</p>
+            </div>
+            <div class="swiper-container-wrapper">
+                <div class="swiper mySwiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide"><img src="Fontana-di-Piazza-Duomo-di-Taormina.jpg" alt="Fontana Duomo 1"></div>
+                    </div>
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEZIONE 5: DUOMO DI TAORMINA -->
+    <section id="duomo">
+        <div class="container">
+            <div class="text-content">
+                <h2>4. Duomo di Taormina</h2>
+                <p>Il Duomo di Taormina è dedicato a San Nicola di Bari ed è stato costruito nel XIII secolo.
+L’edificio ha l’aspetto di una fortezza medievale con mura robuste e merlature.
+Questo stile serviva anche a proteggere la popolazione durante gli attacchi nemici.
+All’interno si trovano opere religiose e decorazioni di grande valore storico.
+Il Duomo rappresenta uno dei simboli religiosi più importanti della città.</p>
+            </div>
+            <div class="swiper-container-wrapper">
+                <div class="swiper mySwiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide"><img src="Duomo-di-Taormina.jpg" alt="Duomo 1"></div>
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEZIONE 6: SALITA BADIA VECCHIA -->
+    <section id="salita-badia">
+        <div class="container">
+            <div class="text-content">
+                <h2>5. Salita Badia Vecchia</h2>
+                <p>Salita Badia Vecchia è una delle strade storiche più caratteristiche di Taormina.
+Il nome deriva dalla torre medievale chiamata Badia Vecchia situata nelle vicinanze.
+Questa zona conserva ancora l’atmosfera antica della città medievale.
+Le strette vie in pietra mostrano l’antica struttura urbanistica di Taormina.
+Passeggiando qui si possono osservare edifici storici e scorci panoramici suggestivi.</p>
+            </div>
+            <div class="swiper-container-wrapper">
+                <div class="swiper mySwiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide"><img src="palazzo-della-badia-vecchia.jpg" alt="Salita Badia Vecchia 1"></div>
+                    </div>
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEZIONE 7: CORSO UMBERTO -->
+    <section id="corso-umberto">
+        <div class="container">
+            <div class="text-content">
+                <h2>6. Corso Umberto</h2>
+                <p>Corso Umberto è la strada principale e più famosa di Taormina.
+Il percorso segue l’antica via romana che attraversava il centro abitato.
+Nel tempo è diventato il cuore commerciale e sociale della città.
+Lungo il corso si trovano palazzi storici, chiese, negozi e locali tipici.
+Oggi è uno dei luoghi più frequentati dai visitatori provenienti da tutto il mondo.</p>
+            </div>
+            <div class="swiper-container-wrapper">
+                <div class="swiper mySwiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide"><img src="caption.jpg" alt="Corso Umberto 1"></div>
+                    </div>
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEZIONE 8: TORRE DELL'OROLOGIO -->
+    <section id="torre-orologio">
+        <div class="container">
+            <div class="text-content">
+                <h2>7. Torre dell'Orologio</h2>
+                <p>La Torre dell’Orologio collega la parte antica con quella medievale della città.
+La struttura originale risale al periodo medievale ed ebbe funzione difensiva.
+Nel corso dei secoli fu distrutta e ricostruita più volte.
+L’orologio posto sulla facciata è diventato un simbolo del centro storico.
+Da questo punto si accede alla celebre Piazza IX Aprile.</p>
+            </div>
+            <div class="swiper-container-wrapper">
+                <div class="swiper mySwiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide"><img src="torre-orologio-taormina.jpg" alt="Torre Orologio 1"></div>
+                    </div>
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEZIONE 9: PIAZZA IX APRILE -->
+    <section id="piazza-ix-aprile">
+        <div class="container">
+            <div class="text-content">
+                <h2>8. Piazza IX Aprile</h2>
+                <p>Piazza IX Aprile è una delle piazze più famose e panoramiche di Taormina.
+Il nome ricorda una data legata alla storia dell’Unità d’Italia.
+La terrazza offre una vista spettacolare sul mare e sull’Etna.
+In passato la piazza era il centro della vita pubblica cittadina.
+Oggi ospita eventi culturali, artisti di strada e numerosi visitatori ogni giorno.</p>
+            </div>
+            <div class="swiper-container-wrapper">
+                <div class="swiper mySwiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide"><img src="taocult-1.jpg" alt="Piazza IX Aprile 1"></div>
+                    </div>
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEZIONE 10: NAUMACHIA DI TAORMINA -->
+    <section id="naumachia">
+        <div class="container">
+            <div class="text-content">
+                <h2>9. Naumachia di Taormina</h2>
+                <p>La Naumachia è una grande costruzione romana risalente al I secolo d.C.
+Il monumento presenta un lungo muro in mattoni con nicchie decorative.
+Secondo gli studiosi serviva probabilmente come cisterna per l’acqua della città.
+Il nome “Naumachia” deriva dagli spettacoli navali romani, anche se non si svolgevano qui.
+Oggi rappresenta una delle testimonianze più importanti della Taormina romana. </p>
+            </div>
+            <div class="swiper-container-wrapper">
+                <div class="swiper mySwiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide"><img src="naumachia-antico-gymnasium.jpg" alt="Naumachia 1"></div>
+
+                    </div>
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEZIONE 11: VILLA COMUNALE DI TAORMINA -->
+    <section id="villa-comunale">
+        <div class="container">
+            <div class="text-content">
+                <h2>10. Villa Comunale di Taormina</h2>
+                <p>La Villa Comunale fu trasformata in giardino pubblico nell’Ottocento.
+Il parco apparteneva alla nobildonna inglese Florence Trevelyan.
+La donna arricchì il giardino con piante esotiche provenienti da vari paesi.
+All’interno si trovano sentieri panoramici e caratteristiche costruzioni decorative.
+La villa è oggi uno dei luoghi più tranquilli e suggestivi della città.</p>
+            </div>
+            <div class="swiper-container-wrapper">
+                <div class="swiper mySwiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide"><img src="la villa comunale di Taormina 2_0.jpg" alt="Villa Comunale 1"></div>
+                 
+                    </div>
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEZIONE 12: PALAZZO CORVAJA -->
+    <section id="palazzo-corvaja">
+        <div class="container">
+            <div class="text-content">
+                <h2>11. Palazzo Corvaja</h2>
+                <p>Palazzo Corvaja è uno dei monumenti medievali più importanti di Taormina.
+L’edificio venne costruito sopra un’antica torre araba del X secolo.
+Nel Quattrocento ospitò il Parlamento siciliano durante le riunioni nobiliari.
+Il palazzo unisce elementi architettonici arabi, normanni e gotici.
+Oggi ospita spazi culturali dedicati alla storia e alle tradizioni locali.</p>
+            </div>
+            <div class="swiper-container-wrapper">
+                <div class="swiper mySwiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide"><img src="palazzocorvaja2.jpg" alt="Palazzo Corvaja 1"></div>
+                    </div>
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+ <!-- SEZIONE 13: TEATRO ANTICO DI TAORMINA -->
+    <section id="teatro-antico">
+        <div class="container">
+            <div class="text-content">
+                <h2>12. Teatro Antico di Taormina</h2>
+                <p>Il Teatro Antico venne costruito dai Greci nel III secolo a.C.
+Successivamente i Romani lo ampliarono per ospitare spettacoli e giochi pubblici.
+La struttura poteva accogliere migliaia di spettatori provenienti da tutta la zona.
+Il teatro è famoso per il panorama unico sull’Etna e sul mare Ionio.
+Ancora oggi viene utilizzato per concerti, eventi culturali e rappresentazioni artistiche.</p>
+            </div>
+            <div class="swiper-container-wrapper">
+                <div class="swiper mySwiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide"><img src="Copia di _DSC1293.jpg" alt="Teatro Antico 1"></div>    
+                    </div>
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+        </div>
+    </section> 
+
+
+<!-- SEZIONE 14: PORTA MESSINA-->
+    <section id="porta-messina">
+        <div class="container">
+            <div class="text-content">
+                <h2>13. Porta Messina</h2>
+                <p>Porta Messina rappresenta l’ingresso settentrionale della città di Taormina.
+Fu costruita durante il periodo medievale come parte del sistema difensivo urbano.
+Da questa porta passavano i viaggiatori provenienti dalla direzione di Messina.
+La struttura attuale conserva ancora elementi storici dell’epoca aragonese.
+Oggi segna l’inizio di Corso Umberto, la via principale della città.</p>
+            </div>
+            <div class="swiper-container-wrapper">
+                <div class="swiper mySwiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide"><img src="dsc_0011_retina.jpg" alt="Porta Catania 1"></div>
+                    </div>
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+        </div>
+    </section> 
+
+
+
+    <footer>
+        <p>&copy; 2026 Guida di Taormina. Tutti i diritti riservati.</p>
+    </footer>
+
+    <!-- Swiper JS Script -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <!-- Inizializzazione di tutti i caroselli insieme -->
+    <script>
+        const swipers = new Swiper('.mySwiper', {
+            loop: true,
+            autoplay: {
+                delay: 4000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+        });
+    </script>
+</body>
+</html>
